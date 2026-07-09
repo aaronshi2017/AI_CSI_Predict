@@ -1,0 +1,10 @@
+evaluated : 20260708_2015
+dataset   : data/csi_cdlB_60kmh_cdlB_2GHz.h5
+dyn ckpt  : checkpoints/dyn_gru_L256_N10_K4_mixed.pt (arch=gru, N=10, K=4)
+ae ckpt   : checkpoints/ae_L256_w64_mixed.pt (L=256, width=64, val_sgcs=0.9688462701525007)
+config    : configs/baseline.yaml, test drops=200
+
+sample_hold  SGCS  5ms:0.6157  10ms:0.3075  15ms:0.1934  20ms:0.1583
+ar2          SGCS  5ms:0.6805  10ms:0.3486  15ms:0.1976  20ms:0.1472
+ae_dyn       SGCS  5ms:0.6511  10ms:0.3920  15ms:0.2386  20ms:0.1706
+ae_only      SGCS  5ms:0.9654  10ms:0.9655  15ms:0.9654  20ms:0.9656

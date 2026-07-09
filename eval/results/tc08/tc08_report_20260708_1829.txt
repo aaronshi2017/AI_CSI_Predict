@@ -1,0 +1,11 @@
+TC-08 complexity report  2026-07-08 18:29
+ae ckpt : checkpoints/ae_L256_w64.pt (L=256, width=64)
+dyn ckpt: checkpoints/dyn_gru_L256_N10_K4.pt (arch=gru, N=10, K=4)
+
+component              params   MACs/inference
+AE encoder          2,209,856       19,677,184
+AE decoder          2,216,008       76,152,832
+dynamicNet            855,296       31,457,280  (K-step rollout)
+
+[cuda] encode 1 frame:   0.244 ms | rollout K=4:   1.779 ms | decode K frames:   0.205 ms | total:   2.228 ms
+[cpu] encode 1 frame:   0.297 ms | rollout K=4:   1.488 ms | decode K frames:   0.776 ms | total:   2.561 ms

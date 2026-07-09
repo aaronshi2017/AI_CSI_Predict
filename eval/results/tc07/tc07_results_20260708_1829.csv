@@ -1,0 +1,6 @@
+variant,bits_per_report,sgcs,ratio_vs_etype2_min,ratio_vs_etype2_max
+float32,8192,0.96231,27.31,10.92
+2bit,512,0.68791,1.71,0.68
+4bit,1024,0.94386,3.41,1.37
+6bit,1536,0.96111,5.12,2.05
+8bit,2048,0.96220,6.83,2.73

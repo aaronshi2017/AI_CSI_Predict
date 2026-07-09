@@ -1,0 +1,45 @@
+# Mixed-condition training data for the mitigation experiment (Step 5).
+# Generates CDL-B at 10/30/60 km/h, 4000 drops each (~21 GB per file).
+# CDL-C is covered by reusing data/csi_cdlC_30kmh_cdlC_2GHz.h5 at train time.
+
+scenario_name: mixB_2GHz
+
+channel:
+  cdl_model: "B"
+  delay_spread: 300.0e-9
+  carrier_frequency: 2.0e+9
+  subcarrier_spacing: 15.0e+3
+  num_prb: 52
+  direction: downlink
+
+antennas:
+  bs_rows: 2
+  bs_cols: 8
+  bs_polarization: dual
+  bs_polarization_type: cross
+  bs_pattern: "38.901"
+  ut_rows: 1
+  ut_cols: 2
+  ut_polarization: dual
+  ut_polarization_type: cross
+  ut_pattern: omni
+
+sampling:
+  csi_period: 5.0e-3
+  num_samples: 100
+
+dataset:
+  speeds_kmh: [10, 30, 60]
+  num_drops: 4000
+  gen_batch_size: 10
+  seed: 43            # different seed from baseline on purpose
+  out_dir: data
+
+model:
+  latent_dim: 256
+  observation_window: 10
+  prediction_window: 4
+
+eval:
+  subband_size: 4
+  split: [0.8, 0.1, 0.1]

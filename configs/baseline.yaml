@@ -1,0 +1,46 @@
+# Baseline evaluation assumptions (Lab Design doc, Section 4.1)
+# TR 38.843-aligned CSI prediction study
+
+scenario_name: cdlB_2GHz
+
+channel:
+  cdl_model: "B"            # CDL profile: A/B/C/D/E
+  delay_spread: 300.0e-9    # seconds
+  carrier_frequency: 2.0e+9 # Hz
+  subcarrier_spacing: 15.0e+3
+  num_prb: 52               # one channel coefficient per PRB (180 kHz spacing)
+  direction: downlink
+
+antennas:
+  # gNB: (M,N,P) = (2,8,2) dual-pol cross -> 32 ports
+  bs_rows: 2
+  bs_cols: 8
+  bs_polarization: dual
+  bs_polarization_type: cross
+  bs_pattern: "38.901"
+  # UE: 1x2 dual-pol -> 4 Rx
+  ut_rows: 1
+  ut_cols: 2
+  ut_polarization: dual
+  ut_polarization_type: cross
+  ut_pattern: omni
+
+sampling:
+  csi_period: 5.0e-3        # seconds between CSI samples (CSI-RS periodicity)
+  num_samples: 100          # samples per drop (100 x 5 ms = 500 ms)
+
+dataset:
+  speeds_kmh: [30]          # generate one HDF5 file per speed
+  num_drops: 10000          # independent channel realizations per speed
+  gen_batch_size: 10       # drops generated per GPU batch
+  seed: 42
+  out_dir: data
+
+model:
+  latent_dim: 64
+  observation_window: 10    # N past samples fed to dynamicNet
+  prediction_window: 4      # K future samples (5..20 ms)
+
+eval:
+  subband_size: 4           # PRBs per subband for SGCS (13 subbands)
+  split: [0.8, 0.1, 0.1]    # train/val/test by drop
